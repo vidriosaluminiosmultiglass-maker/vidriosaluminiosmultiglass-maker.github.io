@@ -1,0 +1,750 @@
+/* Reseteo de márgenes, rellenos y tipografía */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Fondo general del body */
+body {
+  background-color: #f4f4f4;
+  /* CORRECCIÓN: Evitar el espacio blanco (Scroll Horizontal)
+       Esto es especialmente importante por el carrusel, 
+       que a veces puede causar un pequeño desbordamiento.
+    */
+  overflow-x: hidden;
+}
+
+/* Barra de navegación */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 5%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(50, 50, 50, 0.8);
+  transition: background-color 0.3s ease;
+}
+
+nav .logo {
+  color: white;
+  font-size: 1.8rem;
+}
+
+nav .logo span {
+  color: red;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  padding: 0;
+  margin: 0;
+}
+
+nav ul li {
+  display: inline-block;
+  padding: 10px 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  color: red;
+  transition: 0.3s;
+}
+
+/* Ícono de hamburguesa */
+.hamburger {
+  display: none;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.hamburger:hover {
+  transform: scale(1.1);
+}
+
+/* Estilos para pantallas pequeñas */
+@media screen and (max-width: 768px) {
+  /* Ocultar los enlaces en pantallas pequeñas */
+  nav ul {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    background-color: rgba(50, 50, 50, 0.9);
+    position: absolute;
+    top: 60px;
+    left: 0;
+    padding: 0;
+  }
+
+  nav ul li {
+    display: block;
+    padding: 10px;
+    text-align: center;
+  }
+
+  /* Mostrar el ícono de hamburguesa */
+  .hamburger {
+    display: block;
+  }
+
+  /* Mostrar los enlaces cuando se haga clic en el menú */
+  nav ul.active {
+    display: flex;
+  }
+}
+
+/* Slider */
+
+.slider {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  position: relative;
+  /* Cambiamos el z-index a 0 (en lugar de -1) para que esté 
+      en el flujo normal, pero detrás de la NAV (que tiene z-index 1000).
+      Y mantenemos el overflow: hidden aquí, que es clave para el carrusel.
+    */
+  z-index: 0;
+  overflow: hidden;
+}
+
+.slider .list {
+  position: absolute;
+  width: max-content;
+  height: 100%;
+  left: 0;
+  top: 0;
+  display: flex;
+  transition: 1s;
+}
+
+.slider .list img {
+  width: 100vw;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider .dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  color: #fff;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.slider .dots li {
+  list-style: none;
+  width: 10px;
+  height: 10px;
+  background-color: #fff;
+  margin: 10px;
+  border-radius: 20px;
+  transition: 0.5s;
+}
+
+.slider .dots li.active {
+  width: 30px;
+}
+
+/*debajo del slider*/
+/* Contenedor de la tarjeta */
+
+.container {
+  display: flex;
+  justify-content: center; /* Centra las tarjetas horizontalmente */
+  align-items: center; /* Centra verticalmente si el contenedor tiene una altura definida */
+  flex-wrap: wrap; /* Permite que el contenido se ajuste en pantallas pequeñas */
+  max-width: 1300px; /* Limita el ancho máximo del contenedor */
+  margin: 0 auto; /* Centra el contenedor en la página */
+  padding: 20px; /* Agrega un poco de espacio interno */
+  margin-top: 30px;
+  opacity: 0;
+  transform: translateX(
+    100px
+  ); /* Comienza fuera de la vista hacia la derecha */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.container.appear {
+  opacity: 1; /* Se vuelve visible */
+  transform: translateX(0); /* Se mueve a su posición original */
+}
+/* Contenido del texto */
+.text-side {
+  flex: 1;
+  max-width: 600px;
+  margin-bottom: 30px; /* Añadido espacio entre el texto y la imagen */
+}
+
+/* Título */
+.text-side h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: red; /* Color del título */
+}
+
+/* Párrafo */
+.text-side p {
+  font-size: 1rem;
+  color: #333;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+/* Botón */
+.cta-button {
+  background-color: red;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 30px; /* Añadido espacio entre el botón y la imagen */
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Hover sobre el botón */
+.cta-button:hover {
+  background-color: darkred;
+}
+
+/* Contenedor de la imagen */
+.image-side {
+  flex: 1;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px; /* Espacio encima de la imagen */
+  max-width: 1300px; /* Asegura que la imagen esté dentro del ancho de 1300px */
+}
+
+/* Imagen */
+.image-side img {
+  width: 100%;
+  height: auto; /* Ajusta la altura automáticamente para mantener la proporción */
+  object-fit: cover; /* Asegura que la imagen se recorte proporcionalmente */
+  max-width: 1200px; /* Limita el ancho de la imagen a 1300px */
+  max-height: 300px; /* Ajusta la altura máxima para que sea más corta y rectangular */
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateX(100px); /* Comienza fuera de la vista a la derecha */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.container.appear .image-side img {
+  opacity: 1; /* Se vuelve visible */
+  transform: translateX(0); /* Se mueve a su lugar */
+}
+/* Media query para pantallas más pequeñas */
+@media screen and (max-width: 1024px) {
+  /* Cambié la media query para tablets */
+  .container {
+    flex-direction: column; /* Cambia a columna en pantallas más pequeñas */
+    padding: 10px;
+  }
+
+  .text-side {
+    max-width: 100%;
+    margin-bottom: 30px; /* Añade espacio entre el texto y la imagen */
+  }
+
+  .image-side {
+    margin-top: 20px; /* Añade espacio entre la imagen y el texto */
+    width: 100%; /* Hace que la imagen ocupe todo el ancho disponible */
+    text-align: center;
+  }
+
+  .image-side img {
+    height: 250px; /* Ajusta la altura de la imagen */
+    width: auto; /* Mantiene la proporción de la imagen */
+    margin-top: 30px; /* Añade espacio encima de la imagen */
+    margin-bottom: 30px; /* Añade espacio debajo de la imagen */
+  }
+
+  .cta-button {
+    font-size: 1rem; /* Ajusta el tamaño del botón */
+    padding: 8px 15px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column; /* Cambia a columna en pantallas más pequeñas */
+    padding: 10px;
+  }
+
+  .text-side {
+    max-width: 100%;
+    margin-bottom: 20px; /* Añade más espacio entre el texto y la imagen */
+  }
+
+  .text-side h2 {
+    font-size: 1.5rem; /* Ajusta el tamaño del título */
+  }
+
+  .text-side p {
+    font-size: 0.9rem; /* Ajusta el tamaño del texto */
+  }
+
+  .cta-button {
+    font-size: 0.9rem; /* Ajusta el tamaño del botón */
+    padding: 8px 15px;
+  }
+
+  .image-side img {
+    height: 250px; /* Ajusta la altura de la imagen */
+    width: auto; /* Mantiene la proporción de la imagen */
+    margin-top: 30px; /* Añade espacio encima de la imagen */
+    margin-bottom: 30px; /* Añade espacio debajo de la imagen */
+  }
+}
+
+/* Media query para pantallas muy pequeñas */
+@media screen and (max-width: 480px) {
+  .text-side h2 {
+    font-size: 1.2rem; /* Ajusta el tamaño del título */
+  }
+
+  .text-side p {
+    font-size: 0.8rem; /* Ajusta el tamaño del texto */
+  }
+
+  .cta-button {
+    font-size: 0.8rem; /* Ajusta el tamaño del botón */
+    padding: 6px 12px;
+  }
+}
+
+/*------------------------------------------------------------card------------------------------------------------------------------------*/
+
+.card-container {
+  display: flex;
+  justify-content: center; /* Centra las tarjetas horizontalmente */
+  gap: 20px; /* Espacio entre las tarjetas */
+  flex-wrap: wrap; /* Permite que las tarjetas se acomoden en varias filas si es necesario */
+  background-color: #eaeaea; /* Color de fondo sólido */
+  padding: 40px; /* Aumenta el espacio entre el borde del fondo y las tarjetas */
+  border-radius: 15px; /* Redondea los bordes del contenedor */
+}
+
+.flip {
+  position: relative;
+  display: inline-block;
+  width: 400px;
+  height: 220px;
+  margin-right: 2px;
+  margin-bottom: 1em;
+  border-radius: 15px; /* Ajusta el valor para el borde redondeado */
+  overflow: hidden; /* Asegura que el contenido no sobresalga del borde redondeado */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  opacity: 0; /* Inicialmente la tarjeta es invisible */
+  transform: translateX(
+    -100px
+  ); /* Comienza fuera de la vista, a la izquierda */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.flip.appear {
+  opacity: 1; /* Se vuelve visible */
+  transform: translateX(0); /* Se mueve a su posición original */
+}
+.flip > .front,
+.flip > .back {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 1em;
+  border-radius: 15px;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  /* Importante: 'backface-visibility' oculta la cara trasera
+     del elemento cuando está volteado, evitando "parpadeos".
+  */
+  backface-visibility: hidden;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flip > .front {
+  background-color: #313131;
+  background-size: cover !important;
+  background-position: center center !important;
+  transform: rotateY(0deg); /* Estado inicial */
+}
+
+.flip > .back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotateY(-180deg); /* Oculto por defecto */
+  background-color: #262626;
+  font-size: 1.2rem; /* Tamaño de texto del reverso */
+}
+
+/* 1. ESTADO VOLTEADO (para clics/taps con JS) 
+  Esta clase .is-flipped será añadida por JavaScript.
+*/
+.flip.is-flipped > .front {
+  transform: rotateY(180deg);
+}
+
+.flip.is-flipped > .back {
+  transform: rotateY(0deg);
+}
+
+/* Versión Vertical */
+.flip.flip-vertical > .front {
+  transform: rotateX(0deg);
+}
+
+.flip.flip-vertical > .back {
+  transform: rotateX(-180deg);
+}
+
+.flip.flip-vertical.is-flipped > .front {
+  transform: rotateX(180deg);
+}
+
+.flip.flip-vertical.is-flipped > .back {
+  transform: rotateX(0deg);
+}
+
+/* 2. ESTADO HOVER (Solo para Escritorio) 
+  ¡CORREGIDO! Ahora usa .flip:hover y no pre:hover.
+  Esto mantiene el efecto de hover en PC, pero 
+  será ignorado por los móviles.
+*/
+@media (hover: hover) and (pointer: fine) {
+  .flip:hover > .front {
+    transform: rotateY(180deg);
+  }
+  .flip:hover > .back {
+    transform: rotateY(0deg);
+  }
+  .flip.flip-vertical:hover > .front {
+    transform: rotateX(180deg);
+  }
+  .flip.flip-vertical:hover > .back {
+    transform: rotateX(0deg);
+  }
+}
+/*------------------------------------------------------------imagen seccion------------------------------------------------------------*/
+.heroo {
+  background: url("/img/caballetes.jpg") no-repeat center center/cover; /* Aquí pon la URL correcta de la imagen */
+  color: white;
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+}
+
+.informacion {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.cta-button {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+  background-color: #0056b3;
+}
+
+/* Contenedor de servicios */
+/* === Efecto de aparición === */
+.reveal {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(50px); /* Deslizar desde abajo */
+  transition: transform 1s ease-out, opacity 1s ease-out,
+    visibility 0s linear 0.3s;
+  will-change: transform, opacity;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0); /* Restablecer a la posición original */
+}
+
+/* === Estilos para la sección servicios === */
+.servicios {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 40px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Cada tarjeta de servicio */
+.servicios {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 40px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Cada tarjeta de servicio: ESTADO INICIAL */
+.servicio {
+  background-color: #333;
+  color: white;
+  width: 280px;
+  height: 450px;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+  /* --- ESTADO INICIAL DE LA ANIMACIÓN --- */
+  opacity: 0;
+  transform: translateY(50px); /* Empieza 50px ABAJO */
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Animación suave */
+}
+
+/* --- ESTADO FINAL (VISIBLE) DE LA ANIMACIÓN --- */
+/* Esta clase la añade el JavaScript cuando la tarjeta es visible */
+.servicio.in-view {
+  opacity: 1;
+  transform: translateY(0); /* Vuelve a su posición original */
+}
+
+.servicio:hover {
+  transform: translateY(
+    -20px
+  ); /* Mantenemos el hover, pero ahora sobre la posición final */
+}
+
+.servicio img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 15px 0;
+}
+
+p {
+  font-size: 16px;
+  padding: 0 10px;
+  margin-bottom: 20px;
+}
+
+.cta-button {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+  margin-bottom: 20px;
+}
+
+.cta-button:hover {
+  background-color: #7d0000;
+}
+
+/* Media queries (sin cambios) */
+@media (max-width: 1024px) {
+  .servicios {
+    padding: 30px 20px;
+  }
+
+  .servicio {
+    width: 300px;
+    height: 470px;
+  }
+}
+
+@media (max-width: 600px) {
+  .servicios {
+    padding: 20px 10px;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .servicio {
+    width: 300px;
+    height: 450px;
+  }
+}
+
+@media (max-width: 660px) {
+  .servicios {
+    justify-content: center;
+  }
+}
+/* herooo  */
+.herooo {
+  background: url("/img/nochebarandas.jpg") no-repeat center center/cover; /* Aquí pon la URL correcta de la imagen */
+  color: rgb(255, 255, 255);
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+}
+
+.informacion {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.cta-button {
+  background-color: red;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+  background-color: #7d0000;
+}
+
+/* footer*/
+
+.foter {
+  max-width: 1170px;
+  margin: auto;
+}
+.rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Centra los elementos */
+  gap: 20px; /* Añade espacio entre las columnas */
+}
+ul {
+  list-style: none;
+}
+.footer {
+  background-color: #24262b;
+  padding: 70px 0;
+}
+.footer-col {
+  width: 25%;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+.footer-col h4 {
+  font-size: 18px;
+  color: #ffffff;
+  text-transform: capitalize;
+  margin-bottom: 35px;
+  font-weight: 500;
+  position: relative;
+}
+.footer-col h4::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  background-color: red;
+  height: 2px;
+  box-sizing: border-box;
+  width: 50px;
+}
+.footer-col ul li:not(:last-child) {
+  margin-bottom: 10px;
+}
+.footer-col ul li a {
+  font-size: 16px;
+  text-transform: capitalize;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 300;
+  color: #bbbbbb;
+  display: block;
+  transition: all 0.3s ease;
+}
+.footer-col ul li a:hover {
+  color: #ffffff;
+  padding-left: 8px;
+}
+.footer-col .social-links a {
+  display: inline-block;
+  height: 40px;
+  width: 40px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin: 0 10px 10px 0;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  color: #ffffff;
+  transition: all 0.5s ease;
+}
+.footer-col .social-links a:hover {
+  color: #24262b;
+  background-color: #ffffff;
+}
+
+/*responsive*/
+@media (max-width: 767px) {
+  .footer-col {
+    width: 50%;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 574px) {
+  .footer-col {
+    width: 100%;
+  }
+}

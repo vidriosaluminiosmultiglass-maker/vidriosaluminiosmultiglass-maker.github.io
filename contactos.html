@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <script src="https://kit.fontawesome.com/b408879b64.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/contacto.css">
+    <title>MultiGlass</title>
+</head>
+<body>
+    <div class="hero">
+        <nav>
+            <a href="index.html">
+                <h2 class="logo">MULTI <span>GLASS</span></h2>
+            </a>
+            <ul id="nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contactos.html">Contacto</a></li>
+            </ul>
+            <!-- Ícono de hamburguesa -->
+            <div class="hamburger" id="hamburger">
+                ☰
+            </div>
+        </nav>
+    </div>
+<!--------------------------------------------------- imagen desplegable--------------------------------------------------------------------->
+<div class="section-image">
+  <div class="image-container"></div> <!-- Contenedor para la imagen -->
+  <div class="title-container">
+    <h1 class="title">CONTACTOS</h1>
+    <div class="underline"></div>
+  </div>
+</div>
+<!-------------------------------------------------targetas de horario--------------------------------------------------------------------->
+    <section class="contact-info">
+    <div class="info-card">
+        <i class="fas fa-phone"></i>
+        <h2>Número de Cel</h2>
+        <p>+51 951 710 616</p>
+    </div>
+    <div class="info-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <h2>Dirección</h2>
+        <p>Jr. Huancané 443b, juliaca, san román, puno</p>
+    </div>
+    <div class="info-card">
+        <i class="fas fa-calendar-alt"></i>
+        <h2>Horario</h2>
+        <p>Lunes a Viernes: 8:00 AM - 7:00 PM</p>
+    </div>
+</section>
+<!--------------------------------------------indicacion de google maps--------------------------------------------------------------------->
+<section class="map-section">
+  <h2>Ubícanos</h2>
+  <div class="map-embed">
+    <iframe
+      src="https://www.google.com/maps?q=Jr.+Huancan%C3%A9+443b,+Juliaca+21101&output=embed"
+      loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+<!---------------------------------------- Botón animado: Ver en Google Maps -------------------------------------------------------------->
+<div class="map-btn-wrapper"
+     data-url="https://www.google.com/maps/place/Jr.+Huancan%C3%A9+443b,+Juliaca+21101/@-15.4905848,-70.1305572,19z">
+  <svg height="0" width="0" aria-hidden="true">
+    <filter id="land">
+      <feTurbulence result="turb" numOctaves="7" baseFrequency="0.006" type="fractalNoise"></feTurbulence>
+      <feDisplacementMap yChannelSelector="G" xChannelSelector="R" scale="700" in="SourceGraphic" in2="turb"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <div class="map-btn">Ver en Google Maps</div>
+  <div class="pinpoint"></div>
+
+  <div class="map-container">
+    <div class="map fold-1"></div>
+    <div class="map fold-2"></div>
+    <div class="map fold-3"></div>
+    <div class="map fold-4"></div>
+  </div>
+</div>
+
+<!--------------------------------------------------formulario de contacto --------------------------------------------------------------->
+<div class="main-container">
+    <div class="container">
+        <div class="box-info reveal">
+            <h1 class="reveal-left">CONTÁCTATE CON NOSOTROS</h1>
+            <div class="data">
+                <p class="reveal-left"><i class="fa-solid fa-phone"></i> +51 951 710 616</p>
+                <p class="reveal-left"><i class="fa-solid fa-envelope"></i> vidrios.aluminios.multiglass@gmail.com
+</p>
+                <p class="reveal-left"><i class="fa-solid fa-location-dot"></i> Jr. Huancané 443b</p>
+            </div>
+            <div class="links reveal-right">
+            <a href="https://wa.me/51932094598?text=Hola.%20Vengo%20de%20su%20página%20web.%20Quiero%20hacer%20una%20consulta." target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            </div>
+        </div>
+
+        <form id="contact-form" novalidate>
+            
+            <div class="input-box reveal reveal-left">
+                <input type="text" placeholder="Nombre y apellido" name="nombre" id="nombre" required>
+                <i class="fa-solid fa-user"></i>
+                <span class="form-error" id="error-nombre"></span>
+            </div>
+            
+            <div class="input-box reveal reveal-left">
+                <input type="email" name="email" id="email" required placeholder="Correo electrónico">
+                <i class="fa-solid fa-envelope"></i>
+                <span class="form-error" id="error-email"></span>
+            </div>
+
+            <div class="input-box reveal reveal-top">
+                <input type="text" placeholder="Asunto" name="asunto" id="asunto" required>
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span class="form-error" id="error-asunto"></span>
+            </div>
+
+            <div class="input-box reveal reveal-bottom">
+                <textarea name="mensaje" id="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
+                <span class="form-error" id="error-mensaje"></span>
+            </div>
+            
+            <div class="button-group reveal reveal-bottom">
+                
+                <!-- Botón de Email (CON ICONO AÑADIDO) -->
+                <button type="submit" id="submit-btn">
+                    <i class="fa-solid fa-envelope"></i> <!-- ÍCONO AÑADIDO -->
+                    <span id="btn-text">Enviar por Email</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+                
+                <!-- Botón de WhatsApp -->
+                <button type="button" id="whatsapp-btn">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp
+                </button>
+
+            </div>
+            </form>
+    </div>
+
+    <div id="status-overlay" class="status-overlay">
+        <div class="status-box">
+            <div id="status-icon"></div>
+            <h2 id="status-title"></h2>
+            <p id="status-message"></p>
+            <button id="close-status">Cerrar</button>
+        </div>
+    </div>
+</div>
+    <!-------------------------------------------------------------footer--------------------------------------------------------------------->
+      <footer class="footer">
+  	 <div class="foter">
+  	 	<div class="rows">
+  	 		<div class="footer-col">
+  	 			<h4>Datos de contacto directos</h4>
+  	 			<ul>
+  	 				<li><a href="#">Telefono</a></li>
+  	 				<li><a href="#">Correo Electronico</a></li>
+  	 				<li><a href="https://www.google.com/maps/place/Jr.+Huancan%C3%A9+443b,+Juliaca+21101/@-15.4905848,-70.1305572,19z" target="_blank">Dirección</a></li>
+  	 			</ul>
+  	 		</div>
+  	 		<div class="footer-col">
+  	 			<h4>Enlaces útiles</h4>
+  	 			<ul>
+  	 				<li><a href="index.html">Inicio</a></li>
+  	 				<li><a href="productos.html">Productos</a></li>
+  	 				<li><a href="servicios.html">Servicios</a></li>
+  	 				<li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contactos.html">Contacto</a></li>
+  	 			</ul>
+  	 		</div>
+  	 		<div class="footer-col">
+  	 			<h4>Redes sociales</h4>
+  	 			<div class="social-links">
+  	 				<a href="https://wa.me/51932094598"><i class="fab fa-whatsapp"></i></a>
+  	 			</div>
+  	 		</div>
+  	 	</div>
+  	 </div>
+  </footer>
+    <script src="java/contacto.js"></script>
+    <script src="java/form-handler.js"></script>
+</body>
+</html>

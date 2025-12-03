@@ -1,0 +1,428 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Fondo general del body */
+body {
+    background-color: #f4f4f4;
+    /* SOLUCIÓN AL ESPACIO BLANCO:
+       Esto soluciona permanentemente el problema del
+       scroll horizontal y los "espacios blancos" a los lados.
+    */
+    overflow-x: hidden;
+}
+
+/* Barra de navegación */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(50, 50, 50, 0.8);
+    transition: background-color 0.3s ease;
+}
+
+nav .logo {
+    color: white;
+    font-size: 1.8rem;
+    text-decoration: none;
+    border: none;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+nav .logo span {
+    color: red;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline-block;
+    padding: 10px 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: red;
+    transition: 0.3s;
+}
+
+/* Ícono de hamburguesa */
+.hamburger {
+    display: none;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.hamburger:hover {
+    transform: scale(1.1);
+}
+
+/* ------------------------------------------- */
+/* --- SECCIÓN DE IMAGEN PRINCIPAL (HERO) --- */
+/* ------------------------------------------- */
+
+.section-image {
+    /* SOLUCIÓN AL "ZOOM" (FIX 1):
+       Cambiamos '100vh' por '100dvh' (Dynamic Viewport Height).
+       'dvh' se calcula mucho mejor en móviles, ajustándose
+       correctamente cuando aparece o desaparece la barra de direcciones.
+    */
+    height: 100dvh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('/img/servicios.jpg') no-repeat center center;
+    background-size: cover;
+    filter: brightness(50%);
+    z-index: -1;
+    /* Esta línea (fixed) es la que causa el efecto parallax
+       Y también el 'bug' del zoom en móviles.
+       La desactivaremos en el media query de 768px.
+    */
+    background-attachment: fixed;
+}
+
+/* Título sobrepuesto */
+.title-container {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* Centrado vertical mejorado */
+    text-align: center;
+    color: white;
+    z-index: 1;
+    width: 100%;
+    padding: 0 20px; /* Evita que el texto toque los bordes */
+}
+
+.title {
+    font-size: 3rem;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.underline {
+    width: 17%;
+    min-width: 100px; /* Asegura que la línea no sea demasiado corta */
+    height: 3px;
+    background-color: white;
+    margin: 10px auto;
+}
+
+/* --------------------------------- */
+/* --- SECCIONES DE CONTENIDO --- */
+/* --------------------------------- */
+
+.container,
+.container-invertido {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1300px;
+    margin: 90px auto 0 auto; /* Espacio superior e inferior */
+    padding: 20px;
+    gap: 20px; /* Espacio entre texto e imagen */
+}
+
+/* Lado del Texto */
+.text-side,
+.text-side-invertido {
+    flex: 1;
+    min-width: 300px; /* Evita que el texto se comprima demasiado */
+    max-width: 50%;
+}
+
+.text-side h2,
+.text-side-invertido h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: red;
+}
+
+.text-side p,
+.text-side-invertido p {
+    font-size: 1rem;
+    color: #333;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/* Lado de la Imagen */
+.image-side,
+.image-side-invertido {
+    flex: 1;
+    min-width: 300px;
+    max-width: 50%;
+    display: flex;
+    justify-content: center;
+}
+
+.image-side img,
+.image-side-invertido img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+.espacio-inferior-grande {
+    margin-bottom: 90px;
+}
+
+/* Animaciones de entrada (Reveal) */
+.reveal {
+    opacity: 0;
+    transform: translateX(var(--from, 0));
+    transition: transform .6s ease, opacity .6s ease;
+    will-change: transform, opacity;
+}
+.reveal.from-left { --from: -60px; }
+.reveal.from-right { --from: 60px; }
+.reveal.revealed {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ----------------------- */
+/* --- ESTILOS FOOTER --- */
+/* ----------------------- */
+
+.foter {
+    max-width: 1170px;
+    margin: auto;
+}
+
+.rows {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+ul {
+    list-style: none;
+}
+
+.footer {
+    background-color: #24262b;
+    padding: 70px 0;
+}
+
+.footer-col {
+    width: 25%;
+    min-width: 250px; /* Evita que las columnas se compriman */
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.footer-col h4 {
+    font-size: 18px;
+    color: #ffffff;
+    text-transform: capitalize;
+    margin-bottom: 35px;
+    font-weight: 500;
+    position: relative;
+}
+
+.footer-col h4::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    background-color: red;
+    height: 2px;
+    box-sizing: border-box;
+    width: 50px;
+}
+
+.footer-col ul li:not(:last-child) {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    font-size: 16px;
+    text-transform: capitalize;
+    color: #bbbbbb;
+    text-decoration: none;
+    font-weight: 300;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+    padding-left: 8px;
+}
+
+.footer-col .social-links a {
+    display: inline-block;
+    height: 40px;
+    width: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 0 10px 10px 0;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    color: #ffffff;
+    transition: all 0.5s ease;
+}
+
+.footer-col .social-links a:hover {
+    color: #24262b;
+    background-color: #ffffff;
+}
+
+/* ---------------------------------------------------- */
+/* --- PUNTOS DE QUIEBRE (BREAKPOINTS) RESPONSIVE --- */
+/* ---------------------------------------------------- */
+
+/* (Omití el breakpoint de 1280px porque tu 'max-width: 1300px' 
+   en los contenedores ya maneja ese tamaño perfectamente) */
+
+/* --- Tablets & Laptops Pequeñas --- */
+@media screen and (max-width: 1024px) {
+    .container,
+    .container-invertido {
+        flex-direction: column;
+    }
+
+    .text-side,
+    .text-side-invertido {
+        max-width: 100%;
+        margin-left: 0;
+        margin-bottom: 30px;
+    }
+
+    .image-side,
+    .image-side-invertido {
+        max-width: 100%;
+    }
+
+    .image-side img,
+    .image-side-invertido img {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* Contenedor invertido: cambia el orden en tablet */
+    .container-invertido .text-side-invertido {
+        order: 1; /* Texto primero */
+    }
+    .container-invertido .image-side-invertido {
+        order: 2; /* Imagen después */
+    }
+}
+
+/* --- Tablets Verticales & Móviles Grandes --- */
+@media screen and (max-width: 768px) {
+    /* --- Menú Hamburguesa --- */
+    nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background-color: rgba(50, 50, 50, 0.9);
+        position: absolute;
+        top: 60px; /* Ajusta según la altura de tu nav */
+        left: 0;
+        padding: 0;
+    }
+    nav ul li {
+        display: block;
+        padding: 10px;
+        text-align: center;
+    }
+    nav ul.active {
+        display: flex;
+    }
+    .hamburger {
+        display: block;
+    }
+
+    /* --- SOLUCIÓN AL "ZOOM" (FIX 2) --- */
+    /* Esta es la corrección MÁS IMPORTANTE para el bug del zoom.
+       Desactiva el efecto parallax (fixed) en móviles y 
+       lo convierte en un scroll normal.
+    */
+    .image-container {
+        background-attachment: scroll;
+    }
+
+    /* --- Títulos --- */
+    .title {
+        font-size: 2.5rem; /* Título principal más pequeño */
+    }
+    .text-side h2,
+    .text-side-invertido h2 {
+        font-size: 1.5rem; /* Títulos de sección más pequeños */
+    }
+    .text-side p,
+    .text-side-invertido p {
+        font-size: 0.9rem;
+    }
+
+    /* --- Footer --- */
+    .footer-col {
+        width: 50%; /* 2 columnas en tablet */
+        min-width: 0; /* Resetea el min-width */
+        margin-bottom: 30px;
+    }
+}
+
+/* --- Móviles Pequeños --- */
+@media screen and (max-width: 480px) {
+    /* --- Títulos --- */
+    .title {
+        font-size: 2.2rem;
+    }
+    .text-side h2,
+    .text-side-invertido h2 {
+        font-size: 1.2rem;
+    }
+    .text-side p,
+    .text-side-invertido p {
+        font-size: 0.8rem;
+    }
+
+    /* --- Footer --- */
+    .footer-col {
+        width: 100%; /* 1 columna en móvil */
+    }
+}
